@@ -258,6 +258,10 @@ private:
     sp<TimeCheckThread> mTimeCheckThread = nullptr;
     sp<Callbacks> mCallbacks;
     Animation* mAnimation = nullptr;
+    // Set once the animation has reached its first "wait" part (a part with
+    // count != 1); an exit request may only cut the animation from there on,
+    // so the parts that carry the actual content always play in full.
+    bool mReadyToExit = false;
     GLuint mImageShader;
     GLuint mTextShader;
     GLuint mImageFadeLocation;

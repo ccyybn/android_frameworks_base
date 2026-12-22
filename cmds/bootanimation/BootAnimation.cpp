@@ -891,6 +891,20 @@ void BootAnimation::checkExit() {
     property_get(EXIT_PROP_NAME, value, "0");
     int exitnow = atoi(value);
     if (exitnow) {
+        // Parts with count == 1 carry the actual animation (the star burst and the
+        // logo build-up); the following parts with a larger count are the "wait until
+        // boot completes" filler.  An exit request that arrives early must not cut the
+        // former, but is honoured as soon as the latter starts, which is what the stock
+        // animation relies on.  The fuse only guards against a zip that never reaches a
+        // wait part.
+        if (!mReadyToExit) {
+            static const nsecs_t firstCheck = systemTime();
+            constexpr nsecs_t kFuseNs = 30 * 1000000000LL;
+            if ((systemTime() - firstCheck) < kFuseNs) {
+                return;
+            }
+            ALOGW("boot animation never reached a wait part within 30 s, exiting anyway");
+        }
         requestExit();
     }
 }
@@ -1529,6 +1543,11 @@ bool BootAnimation::playAnimation(const Animation& animation) {
     for (size_t partIdx = 0; partIdx < numParts; partIdx++) {
         const Animation::Part& part(animation.parts[partIdx]);
         const size_t numFramesInPart = part.frames.size();
+        // A part with count != 1 is a wait/filler part: from here on SurfaceFlinger may
+        // stop the animation at any time.
+        if (part.count != 1) {
+            mReadyToExit = true;
+        }
         glBindTexture(GL_TEXTURE_2D, 0);
 
         // Handle animation package
