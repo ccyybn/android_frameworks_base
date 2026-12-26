@@ -27,6 +27,7 @@ import com.android.keyguard.KeyguardUpdateMonitorCallback;
 import com.android.systemui.demomode.DemoModeCommandReceiver;
 import com.android.systemui.plugins.DarkIconDispatcher;
 import com.android.systemui.statusbar.pipeline.airplane.domain.interactor.AirplaneModeInteractor;
+import com.android.systemui.statusbar.pipeline.mobile.data.model.CarrierDisplayNames;
 import com.android.systemui.statusbar.pipeline.mobile.util.SubscriptionManagerProxy;
 import com.android.systemui.tuner.TunerService;
 import com.android.systemui.util.CarrierConfigTracker;
@@ -117,7 +118,7 @@ public class OperatorNameViewController extends ViewController<OperatorNameView>
         SubscriptionInfo sI = mKeyguardUpdateMonitor.getSubscriptionInfoForSubId(defaultSubId);
         return new SubInfo(
                 sI.getSubscriptionId(),
-                sI.getCarrierName(),
+                CarrierDisplayNames.resolveName(mView.getContext(), sI),
                 mKeyguardUpdateMonitor.getSimStateForSlotId(sI.getSimSlotIndex()),
                 mKeyguardUpdateMonitor.getServiceState(defaultSubId));
     }

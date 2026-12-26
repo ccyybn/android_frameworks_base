@@ -5062,4 +5062,11 @@
     <!-- Accessibility label for the thumbs down button on attribution dialog. [CHAR_LIMIT=NONE] -->
     <string name="ace_attribution_thumbs_down_button_accessibility_description">Thumbs down feedback button</string>
 
+    <!-- Canonical names of well-known carriers, keyed by MCC/MNC in CarrierDisplayNames.kt.
+         They are only used when the user did not rename the SIM themselves. -->
+    <string name="carrier_display_name_china_mobile">China Mobile</string>
+    <string name="carrier_display_name_china_unicom">China Unicom</string>
+    <string name="carrier_display_name_china_telecom">China Telecom</string>
+    <string name="carrier_display_name_china_broadnet">China Broadnet</string>
+
 </resources>

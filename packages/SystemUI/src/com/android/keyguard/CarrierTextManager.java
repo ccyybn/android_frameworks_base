@@ -44,6 +44,7 @@ import com.android.systemui.dagger.qualifiers.Background;
 import com.android.systemui.dagger.qualifiers.Main;
 import com.android.systemui.keyguard.WakefulnessLifecycle;
 import com.android.systemui.res.R;
+import com.android.systemui.statusbar.pipeline.mobile.data.model.CarrierDisplayNames;
 import com.android.systemui.statusbar.pipeline.satellite.ui.viewmodel.DeviceBasedSatelliteViewModel;
 import com.android.systemui.statusbar.pipeline.wifi.data.repository.WifiRepository;
 import com.android.systemui.telephony.TelephonyListenerManager;
@@ -373,7 +374,8 @@ public class CarrierTextManager {
             subsIds[i] = subId;
             subOrderBySlot[slotId] = i;
             int simState = mKeyguardUpdateMonitor.getSimStateForSlotId(slotId);
-            CharSequence carrierName = subs.get(i).getCarrierName();
+            CharSequence carrierName =
+                    CarrierDisplayNames.resolveName(getContext(), subs.get(i));
             CharSequence carrierTextForSimState = getCarrierTextForSimState(simState, carrierName);
             mLogger.logUpdateLoopStart(subId, simState, String.valueOf(carrierName));
             if (carrierTextForSimState != null) {
@@ -406,7 +408,8 @@ public class CarrierTextManager {
                 // Grab the first subscripton, because they all should contain the emergency text,
                 // described above.
                 displayText = makeCarrierStringOnEmergencyCapable(
-                        getMissingSimMessage(), subs.get(0).getCarrierName());
+                        getMissingSimMessage(),
+                        CarrierDisplayNames.resolveName(getContext(), subs.get(0)));
             } else {
                 // We don't have a SubscriptionInfo to get the emergency calls only from.
                 // Grab it from the old sticky broadcast if possible instead. We can use it

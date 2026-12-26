@@ -47,6 +47,7 @@ import com.android.systemui.res.R
 import com.android.systemui.statusbar.pipeline.airplane.data.repository.AirplaneModeRepository
 import com.android.systemui.statusbar.pipeline.dagger.MobileSummaryLog
 import com.android.systemui.statusbar.pipeline.mobile.data.MobileInputLogger
+import com.android.systemui.statusbar.pipeline.mobile.data.model.CarrierDisplayNames
 import com.android.systemui.statusbar.pipeline.mobile.data.model.NetworkNameModel
 import com.android.systemui.statusbar.pipeline.mobile.data.model.SubscriptionModel
 import com.android.systemui.statusbar.pipeline.mobile.data.repository.MobileConnectionsRepository
@@ -485,6 +486,10 @@ constructor(
             groupUuid = groupUuid,
             carrierName = carrierName.toString(),
             profileClass = profileClass,
+            displayName = displayName?.toString().orEmpty(),
+            mccMnc = CarrierDisplayNames.plmnOf(this),
+            isUserDefinedName =
+                displayNameSource == SubscriptionManager.NAME_SOURCE_USER_INPUT,
         )
 
     override fun dump(pw: PrintWriter, args: Array<String>) {

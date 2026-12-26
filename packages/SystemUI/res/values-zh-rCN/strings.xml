@@ -1893,4 +1893,10 @@
     <string name="ace_attribution_settings_button_accessibility_description" msgid="8426163772933746374">"“设置”按钮"</string>
     <string name="ace_attribution_thumbs_up_button_accessibility_description" msgid="3561722934830934360">"“我喜欢”反馈按钮"</string>
     <string name="ace_attribution_thumbs_down_button_accessibility_description" msgid="5471283747650437662">"“不喜欢”反馈按钮"</string>
+
+    <!-- 常见运营商的规范名称，按 MCC/MNC 在 CarrierDisplayNames.kt 中映射；仅当用户没有自行重命名 SIM 时使用。 -->
+    <string name="carrier_display_name_china_mobile">中国移动</string>
+    <string name="carrier_display_name_china_unicom">中国联通</string>
+    <string name="carrier_display_name_china_telecom">中国电信</string>
+    <string name="carrier_display_name_china_broadnet">中国广电</string>
 </resources>

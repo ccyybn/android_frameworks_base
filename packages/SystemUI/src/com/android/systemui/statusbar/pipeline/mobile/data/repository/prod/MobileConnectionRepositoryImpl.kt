@@ -49,6 +49,7 @@ import com.android.systemui.flags.FeatureFlagsClassic
 import com.android.systemui.flags.Flags.ROAMING_INDICATOR_VIA_DISPLAY_INFO
 import com.android.systemui.log.table.TableLogBuffer
 import com.android.systemui.statusbar.pipeline.mobile.data.MobileInputLogger
+import com.android.systemui.statusbar.pipeline.mobile.data.model.CarrierDisplayNames
 import com.android.systemui.statusbar.pipeline.mobile.data.model.DataConnectionState.Disconnected
 import com.android.systemui.statusbar.pipeline.mobile.data.model.NetworkNameModel
 import com.android.systemui.statusbar.pipeline.mobile.data.model.ResolvedNetworkType.DefaultNetworkType
@@ -332,8 +333,11 @@ class MobileConnectionRepositoryImpl(
     override val carrierName =
         subscriptionModel
             .map {
-                it?.let { model -> NetworkNameModel.SubscriptionDerived(model.carrierName) }
-                    ?: defaultNetworkName
+                it?.let { model ->
+                    NetworkNameModel.SubscriptionDerived(
+                        CarrierDisplayNames.resolveName(context, model)
+                    )
+                } ?: defaultNetworkName
             }
             .stateIn(scope, SharingStarted.WhileSubscribed(), defaultNetworkName)
 

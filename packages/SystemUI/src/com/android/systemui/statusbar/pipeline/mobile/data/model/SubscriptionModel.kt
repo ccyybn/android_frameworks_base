@@ -51,6 +51,19 @@ data class SubscriptionModel(
     /** Text representing the name for this connection */
     val carrierName: String,
 
+    /**
+     * Name the platform considers user visible for this subscription, i.e.
+     * [android.telephony.SubscriptionInfo.getDisplayName]. Falls back to [carrierName] when the
+     * platform has no better answer.
+     */
+    val displayName: String = carrierName,
+
+    /** `MCC` + `MNC` of the home network of this subscription, e.g. `46001`; empty if unknown. */
+    val mccMnc: String = "",
+
+    /** True when [displayName] is the name the user typed in Settings and must win any mapping. */
+    val isUserDefinedName: Boolean = false,
+
     /** Allow us to filter out PROVISIONING profiles. See [SubscriptionInfo.getProfileClass] */
     @ProfileClass val profileClass: Int
 )
